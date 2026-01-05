@@ -5,247 +5,260 @@
   --bg-white: #f9fbf8;
   --text-gray: #2e2e2e;
 }
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   font-family: "Poppins", sans-serif;
 }
+
+body {
+  background: var(--bg-white);
+  color: var(--text-gray);
+}
+
+/* CONTAINER */
 .container {
-  padding-inline: 10%;
+  max-width: 1200px;
+  margin: auto;
+  padding-inline: 6%;
 }
+
+/* NAVBAR */
 .navbar {
-  background-color: var(--bg-white);
-  height: 80px;
-  width: 100%;
-  top: 0;
-  left: 0;
-  z-index: 100;
   position: fixed;
+  top: 0;
+  width: 100%;
+  height: 70px;
+  background: var(--bg-white);
+  z-index: 100;
 }
+
 .navbar-inner {
   height: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-.logo {
-  color: var(--primary);
-}
+
 .navbar-links a {
   position: relative;
-  margin-left: 3rem;
+  margin-left: 2rem;
   text-decoration: none;
   color: var(--primary);
+  font-weight: 500;
 }
+
 .navbar-links a::after {
   content: "";
   position: absolute;
-  height: 3px;
-  width: 0;
-  border-radius: 8px;
   left: 0;
-  bottom: -8px;
-  background-color: var(--secondary);
-  transition: 0.5s;
+  bottom: -6px;
+  width: 0;
+  height: 3px;
+  background: var(--secondary);
+  border-radius: 8px;
+  transition: width 0.3s ease;
 }
+
 .navbar-links a:hover::after {
   width: 100%;
 }
-.hero-inner {
-  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
-    url("/assets/hero-bg.jpg") no-repeat;
-  width: 100%;
-  height: 60vh;
-  background-position: center;
-  background-size: cover;
-  overflow: hidden;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+
+
+/* HERO */
+.beranda {
+  padding-top: 70px;
 }
+
+.hero-inner {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
+    url("assets/hero-bg.jpg") center / cover no-repeat;
+}
+
 .hero-content {
-  color: var(--bg-white);
+  color: white;
   text-align: center;
 }
+
 .hero-content h1 {
   font-size: 3rem;
-  line-height: 4rem;
 }
+
 .hero-content p {
-  margin-bottom: 1.5rem;
-  font-size: 1.1rem;
+  margin: 1rem 0 2rem;
 }
+
+/* BUTTON */
 .btn {
   display: inline-block;
+  padding: 0.75rem 1.75rem;
+  background: var(--accent);
+  color: white;
   text-decoration: none;
-  color: var(--bg-white);
-  background-color: var(--accent);
-  padding: 0.75rem 1.5rem;
-  border-radius: 24px;
-  transition: 0.5s;
+  border-radius: 999px;
 }
+
+.btn,
+.btn-donate {
+  transition: all 0.3s ease;
+}
+
 .btn:hover {
+  background: var(--bg-white);
   color: var(--accent);
-  background-color: var(--bg-white);
 }
-.about-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+
+.btn-donate:hover {
+  background: var(--bg-white);
+  color: var(--accent);
 }
-.about-image {
-  background-image: url("assets/kegiatan-pedulibumi.jpg");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  height: 300px;
-  width: 50%;
+
+/* ABOUT */
+.tentang {
+  padding: 5rem 0;
 }
+
 .about-header {
   text-align: center;
-  margin-top: 2rem;
+  margin-bottom: 3rem;
+}
+
+.about-content {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-image {
+  width: 50%;
+  height: 280px;
+  background: url("assets/kegiatan-pedulibumi.jpg") center / cover no-repeat;
+  border-radius: 16px;
+}
+
+.about-text {
+  width: 50%;
+}
+
+/* PROGRAM */
+.programs {
+  padding: 5rem 0;
+}
+
+.program-header {
+  text-align: center;
   margin-bottom: 2rem;
 }
-.about-header h2 {
-  color: var(--secondary);
-}
-.about-header p {
-  color: var(--text-gray);
-}
-.about-text {
-  color: var(--text-gray);
-  margin-left: 2rem;
-}
-.program-header {
-  margin-top: 3rem;
-  text-align: center;
-  color: var(--secondary);
-}
+
 .program-content {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 3rem;
-  text-align: left;
-  margin-top: 1.5rem;
-  background: linear-gradient(135deg, #f3faf5, #e0f2e9);
-  padding: 1.75rem;
-  border-radius: 24px;
+  gap: 2rem;
 }
-.program h3 {
-  margin-bottom: 0.5rem;
-  color: var(--primary);
+
+.program,
+.impact-item,
+.reason {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-.program p {
-  color: var(--text-gray);
+
+.program:hover,
+.impact-item:hover,
+.reason:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
 }
+
+/* IMPACT */
 .impact {
-  margin-top: 4rem;
   position: relative;
-  background: url("/assets/dampak.jpg") center / cover no-repeat;
-  padding: 6rem 2rem;
+  padding: 5rem 2rem;
+  background: url("assets/dampak.jpg") center / cover no-repeat;
   color: white;
-  border-radius: 12px;
 }
+
 .impact-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(47, 107, 60, 0.85); /* hijau + transparan */
-  z-index: 1;
+  background: rgba(47, 107, 60, 0.85);
 }
+
 .impact-content {
   position: relative;
-  z-index: 2;
   max-width: 1100px;
-  margin: 0 auto;
+  margin: auto;
 }
+
 .impact-items {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 3rem;
+  gap: 2rem;
   margin-top: 3rem;
 }
-.impact-item h3 {
-  margin-bottom: 0.75rem;
-}
+
+/* DONATION */
 .donation {
-  padding-top: 6rem;
-  background: var(--bg);
+  padding: 5rem 0;
+  text-align: center;
 }
-.donation-header {
-  max-width: 700px;
-  margin-bottom: 4rem;
-}
-.donation-header h2 {
-  margin-bottom: 1rem;
-}
+
 .donation-reasons {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 3rem;
+  gap: 2rem;
+  margin-top: 3rem;
 }
-.reason h3 {
-  margin-bottom: 0.5rem;
-}
-.donation-cta {
-  margin-top: 4rem;
-}
+
 .btn-donate {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-block;
+  margin-top: 3rem;
   padding: 0.9rem 2rem;
   background: var(--accent);
   color: white;
-  border-radius: 10px;
-  font-weight: 600;
+  border-radius: 12px;
   text-decoration: none;
-  transition: .5s;
 }
-.btn-donate:hover{
-    background: var(--bg-white);
-    color: var(--accent);
-}
-.donation-header h2::after {
-  content: "";
-  width: 50px;
-  height: 4px;
-  background: var(--primary);
-  display: block;
-  margin-top: .25rem;
-}
+
+/* FOOTER */
 .footer {
+  margin-top: 5rem;
+  padding: 2rem;
+  text-align: center;
   background: #0f2f1f;
   color: #d8f3dc;
-  padding: 4rem 2rem 2rem;
-  margin-top: 5rem;
 }
-.footer-container {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 3rem;
-}
-.footer h3,
-.footer h4 {
-  color: #ffffff;
-  margin-bottom: 1rem;
-}
-.footer a {
-  color: #b7e4c7;
-  display: inline-block;
-  margin-bottom: 0.5rem;
-}
-.footer a:hover {
-  color: #ffffff;
-}
-.footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  text-align: center;
-  font-size: 0.9rem;
-}
-.footer-links a{
-    text-decoration: none;
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 768px) {
+
+  .navbar-links {
+    display: none;
+  }
+
+  .about-content {
+    flex-direction: column;
+  }
+
+  .about-image,
+  .about-text {
+    width: 100%;
+  }
+
+  .program-content,
+  .impact-items,
+  .donation-reasons {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
 }
